@@ -1,0 +1,190 @@
+# How each portal's "add a course" form works.
+# For every course the script will: click add_button -> fill fields -> (pause for you) -> click save_button.
+#
+# fields: <regex matching the field's visible label>: <column name in courses.csv>
+# Labels are matched case-insensitively. Run `python fill_courses.py inspect` on the
+# course form to see the exact labels, then adjust the regexes below.
+
+slate:            # Slate (Technolutions) - used by most US grad schools
+  add_button: "^\\s*(Add (a )?(new )?Course(work)?|Add Class)\\s*$"
+  save_button: "^\\s*Save\\s*$"
+  fields:
+    "course (title|name)|^title": title
+    "course (number|code)|course #|number": course_code
+    "term|semester|session": term
+    "^year": year
+    "start (date|month)|date (started|taken)|month/year": start_date
+    "credit|units|hours": credits
+    "grade|mark": grade
+    "level": level
+    "subject|discipline|department": subject
+    "institution|school|college": institution
+
+generic:          # fallback; copy and edit for any other portal
+  add_button: "^\\s*Add (a )?(new )?Course(work)?\\s*$"
+  save_button: "^\\s*(Save|OK)\\s*$"
+  fields:
+    "title|name": title
+    "number|code": course_code
+    "term|semester": term
+    "year": year
+    "credit|unit|hour": credits
+    "grade": grade
+
+tufts:            # Tufts GSAS/Engineering (Slate) - Academic History > courses dialog
+  open_form: manual                    # you click the course "Add New" yourself; script never clicks it
+  next_button: "^\\s*Save and Add Another\\s*$"
+  save_button: "^\\s*Save\\s*$"
+  fields:
+    "^\\s*institution": institution
+    "^\\s*month": month
+    "^\\s*year": year
+    "course name": title
+    "course number": course_code
+  values:                              # csv value -> text shown in the portal's dropdown
+    institution:
+      UCSD: UC San Diego
+      UCLA Extension: University Of California-Los Angeles
+
+uchicago:         # UChicago Political Economy Supplement (Slate) - "Add Course" dialog
+  add_button: "^\\s*Add Course\\s*$"
+  save_button: "^\\s*Save\\s*$"
+  only_if: uchicago_type                 # courses with a blank uchicago_type are not added
+  fields:
+    "course type": uchicago_type
+    "course level":
+      column: institution
+      map: {UCSD: Undergraduate, UCLA Extension: Extension program}
+    "course grade":
+      column: grade
+      map: {A: A/A+, A+: A/A+, P: Pass}
+    "^\\s*institution":
+      column: institution
+      map: {UCSD: "University of California, San Diego", UCLA Extension: UCLA Extension}
+    "course title": title
+    "course completion": {value: Completed}
+
+jobs_template:    # starting point for a work/research experience section - copy and adjust after `inspect`
+  csv: jobs.csv
+  id_column: id
+  title_column: position
+  open_form: manual
+  next_button: "^\\s*Save and Add Another\\s*$"
+  save_button: "^\\s*Save\\s*$"
+  # only_if: [category=research, paid=paid]   # all conditions must match; values can be a|b
+  fields:
+    "organization|employer|company|institution": organization
+    "position|title|role": position
+    "supervisor": supervisor
+    "city": city
+    "state": state
+    "start month": {column: start_month, label: "^\\s*month", within: "start|from|begin"}
+    "start year":  {column: start_year,  label: "^\\s*year",  within: "start|from|begin"}
+    "end month":   {column: end_month,   label: "^\\s*month", within: "end|to\\b|through"}
+    "end year":    {column: end_year,    label: "^\\s*year",  within: "end|to\\b|through"}
+    "current|present": current
+    "description|responsibilities|duties": description
+
+stanford_research:  # Stanford Graduate Admissions (Slate) - Experience > "Add Research Experience"
+  csv: jobs.csv
+  id_column: id
+  title_column: position
+  add_button: "^\\s*Add Research Experience\\s*$"
+  save_button: "^\\s*Save\\s*$"
+  only_if: category=research           # paid and volunteer research
+  skip_ids: [umich, ucsd_gps]          # umich: starts 2027 (years end at 2026); ucsd_gps: Stanford allows max 6
+  exists_check: [org_short, pi]        # Stanford lists Organization, PI and Dates (not the title)
+  fields:
+    "order of significance": significance
+    "institution or organization name": org_short          # max 50 chars
+    "^\\s*country": country
+    "^\\s*city": city
+    "^\\s*state":
+      column: state
+      map: {CA: California, MA: Massachusetts, MI: Michigan}
+    "start month": {column: start_month, label: "^\\s*month", within: "start date"}
+    "start year":  {column: start_year,  label: "^\\s*year",  within: "start date"}
+    "end month":   {column: end_month,   label: "^\\s*month", within: "end date"}
+    "end year":    {column: end_year,    label: "^\\s*year",  within: "end date"}
+    "hours per week": hours_per_week                      # max 2 digits - fill in jobs.csv
+    "your title": position                                # max 120
+    "principal investigator": pi                          # max 30
+    "^\\s*description": description_medium                # max 550
+
+stanford_work:    # Stanford Graduate Admissions (Slate) - Experience > "Add Work Experience" (max 6)
+  csv: jobs.csv
+  id_column: id
+  title_column: position
+  add_button: "^\\s*Add Work Experience\\s*$"
+  save_button: "^\\s*Save\\s*$"
+  only_if: paid=paid                   # work experience = paid jobs only
+  exists_check: [org_short]            # Stanford lists Organization Name and Dates
+  exists_between: ["add work experience", "upload your current resume"]   # only the Work Experience list
+  fields:
+    "organization name": org_short                        # max 50
+    "^\\s*country": country
+    "^\\s*city": city
+    "^\\s*state":
+      column: state
+      map: {CA: California, MA: Massachusetts, MI: Michigan}
+    "start month": {column: start_month, label: "^\\s*month", within: "start date"}
+    "start year":  {column: start_year,  label: "^\\s*year",  within: "start date"}
+    "end month":   {column: end_month,   label: "^\\s*month", within: "end date"}
+    "end year":    {column: end_year,    label: "^\\s*year",  within: "end date"}
+    "position/title": position                            # max 50
+    "industry": stanford_industry                         # Stanford's own list - fill after inspect
+    "hours/week": hours_per_week                          # max 2
+    "^\\s*description": description_medium                # max 550
+    "reason for leaving": reason_for_leaving              # max 100
+
+stanford_courses:  # Stanford Economics PhD - Program Supplemental > Course Preparation > "Add Course"
+  # "List up to 3 of the most advanced courses you have taken in each subject"
+  add_button: "^\\s*Add Course\\s*$"
+  save_button: "^\\s*Save\\s*$"
+  only_if: stanford_subject
+  only_ids: ["ECON 100C", "ECON 110B", "ECON 138", "MATH 142B", "MATH 142A", "MATH 170A", "MATH 180A",
+             "COM SCI X 450.4", "COM SCI X 450.2", "ECON 5", "ECON 120C", "ECON 120B"]   # in this order
+  exists_check: [course_name_with_code]
+  exists_between: ["add course", "writing sample"]   # only the Course Preparation list
+  fields:
+    "^\\s*subject": stanford_subject
+    "^\\s*institution":
+      column: institution
+      map: {UCSD: "University of California, San Diego", UCLA Extension: "University of California, Los Angeles Extension"}
+    "course name": course_name_with_code
+    "textbook": textbook
+    "topics covered": topics_covered
+    "similar course at stanford": stanford_equivalent
+    "grade earned": grade
+
+uchicago_work:    # UChicago Graduate Studies (Slate) - Work Experience > "Add Employer"
+  csv: jobs.csv
+  id_column: id
+  title_column: position
+  add_button: "^\\s*Add Employer\\s*$"
+  save_button: "^\\s*Save\\s*$"
+  # all jobs (paid and volunteer); umich is left out by its exclude column
+  exists_check: [org_short, start_year]   # page lists Organization Name and Dates (two MIT Sloan entries)
+  exists_between: ["dates of employment", "add employer"]
+  fields:
+    "^\\s*organization name": org_short
+    "^\\s*country": country
+    "^\\s*city": city
+    "^\\s*state":
+      column: state
+      map: {CA: California, MA: Massachusetts, MI: Michigan}
+    "postal code": postal_code
+    "telephone": phone
+    "start month": {column: start_month, label: "^\\s*month", within: "employment start date"}
+    "start year":  {column: start_year,  label: "^\\s*year",  within: "employment start date"}
+    "end month":   {column: end_month,   label: "^\\s*month", within: "employment end date"}
+    "end year":    {column: end_year,    label: "^\\s*year",  within: "employment end date"}
+    "^\\s*sector": {value: Not-for-profit}
+    "full-time or part-time": full_part_time      # from hours_per_week (35+ = Full-Time)
+    "^\\s*status":
+      column: paid
+      map: {paid: Paid, volunteer: Volunteer}
+    "starting position": position
+    "ending position": position
+    "^\\s*description": description_medium
+    "reason for leaving": reason_for_leaving      # 50 words max

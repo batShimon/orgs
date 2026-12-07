@@ -6,3 +6,98 @@
 [NbConvertApp] Writing 11715 bytes to /tmp/monthly_review_last_run.ipynb
 [NbConvertApp] Converting notebook monthly_review.ipynb to notebook
 [NbConvertApp] Writing 11715 bytes to /tmp/monthly_review_last_run.ipynb
+[NbConvertApp] Converting notebook monthly_review.ipynb to notebook
+[NbConvertApp] ERROR | Error occurred while starting new kernel client for kernel 7f33427a-129d-4c6a-9ac6-77480c649f0d: Kernel didn't respond in 60 seconds
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/ipykernel_launcher.py", line 16, in <module>
+    from ipykernel import kernelapp as app
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/ipykernel/__init__.py", line 7, in <module>
+    from .connect import *  # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/ipykernel/connect.py", line 12, in <module>
+    import jupyter_client
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/jupyter_client/__init__.py", line 4, in <module>
+    from .asynchronous import AsyncKernelClient
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/jupyter_client/asynchronous/__init__.py", line 1, in <module>
+    from .client import AsyncKernelClient  # noqa
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/jupyter_client/asynchronous/client.py", line 9, in <module>
+    import zmq.asyncio
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/zmq/__init__.py", line 52, in <module>
+    from zmq import backend
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/zmq/backend/__init__.py", line 25, in <module>
+    _ns = select_backend(first)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/zmq/backend/select.py", line 30, in select_backend
+    mod = import_module(name)
+          ^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/zmq/backend/cython/__init__.py", line 6, in <module>
+    from . import _zmq
+  File "<frozen importlib._bootstrap>", line 405, in parent
+KeyboardInterrupt
+Traceback (most recent call last):
+  File "/opt/anaconda3/envs/Revekka_first_environment/bin/jupyter-nbconvert", line 10, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/jupyter_core/application.py", line 284, in launch_instance
+    super().launch_instance(argv=argv, **kwargs)
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/traitlets/config/application.py", line 1075, in launch_instance
+    app.start()
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/nbconvertapp.py", line 420, in start
+    self.convert_notebooks()
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/nbconvertapp.py", line 597, in convert_notebooks
+    self.convert_single_notebook(notebook_filename)
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/nbconvertapp.py", line 563, in convert_single_notebook
+    output, resources = self.export_single_notebook(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/nbconvertapp.py", line 487, in export_single_notebook
+    output, resources = self.exporter.from_filename(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/exporters/exporter.py", line 201, in from_filename
+    return self.from_file(f, resources=resources, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/exporters/exporter.py", line 220, in from_file
+    return self.from_notebook_node(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/exporters/notebook.py", line 36, in from_notebook_node
+    nb_copy, resources = super().from_notebook_node(nb, resources, **kw)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/exporters/exporter.py", line 154, in from_notebook_node
+    nb_copy, resources = self._preprocess(nb_copy, resources)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/exporters/exporter.py", line 353, in _preprocess
+    nbc, resc = preprocessor(nbc, resc)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/preprocessors/base.py", line 48, in __call__
+    return self.preprocess(nb, resources)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbconvert/preprocessors/execute.py", line 97, in preprocess
+    with self.setup_kernel():
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbclient/client.py", line 603, in setup_kernel
+    self.start_new_kernel_client()
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/nbclient/client.py", line 566, in async_start_new_kernel_client
+    await ensure_async(self.kc.wait_for_ready(timeout=self.startup_timeout))
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/opt/anaconda3/envs/Revekka_first_environment/lib/python3.11/site-packages/jupyter_client/client.py", line 208, in _async_wait_for_ready
+    raise RuntimeError("Kernel didn't respond in %d seconds" % timeout)
+RuntimeError: Kernel didn't respond in 60 seconds
+[NbConvertApp] Converting notebook monthly_review.ipynb to notebook
+[NbConvertApp] Writing 11715 bytes to /tmp/monthly_review_last_run.ipynb
+[NbConvertApp] Converting notebook monthly_review.ipynb to notebook
+[NbConvertApp] Writing 11715 bytes to /tmp/monthly_review_last_run.ipynb

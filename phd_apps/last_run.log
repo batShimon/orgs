@@ -1,0 +1,788 @@
+# 2026-12-03 16:47  fill_courses.py session
+[typed: '']
+
+Commands (the browser stays open between them):
+  i                                   inspect the form that's open now
+  f <portal> [--skip ...] [--pick] [--codes ...] [--start N] [--redo]
+                                      fill, e.g.  f uchicago_jobs --pick
+  done <portal> <id> [<id> ...]       mark entries as saved (e.g. after you fixed and saved one by hand)
+                                      e.g.  done stanford_research ucsd_gender
+  q                                   quit and close the browser
+
+[typed: 'i']
+[
+  {
+    "label": "Organization Name",
+    "question": "Organization Name",
+    "tag": "input",
+    "type": "text",
+    "name": "form_5d0fed04-a4ca-4896-8a45-9604bc574440",
+    "maxlength": null,
+    "options": null
+  },
+  {
+    "label": "Country",
+    "question": "",
+    "tag": "select",
+    "type": "select-one",
+    "name": "form_4ab97d3a-269a-44bc-af16-4c5a9d078da3_country",
+    "maxlength": null,
+    "options": [
+      "Afghanistan",
+      "Aland Islands",
+      "Albania",
+      "Algeria",
+      "Andorra",
+      "Angola",
+      "Anguilla",
+      "Antigua and Barbuda",
+      "Argentina",
+      "Armenia",
+      "Aruba",
+      "Australia",
+      "Austria",
+      "Azerbaijan",
+      "Bahrain",
+      "Bangladesh",
+      "Barbados",
+      "Belarus",
+      "Belgium",
+      "Belize",
+      "Benin",
+      "Bermuda",
+      "Bhutan",
+      "Bolivia",
+      "Bonaire, Sint Eustatius, and ...",
+      "Bosnia and Herzegovina",
+      "Botswana",
+      "Bouvet Island",
+      "Brazil",
+      "British Indian Ocean Territory",
+      "British Virgin Islands",
+      "Brunei",
+      "Bulgaria",
+      "Burkina Faso",
+      "Burundi",
+      "Cabo Verde",
+      "Cambodia",
+      "Cameroon",
+      "Canada",
+      "Cayman Islands",
+      "Central African Republic",
+      "Chad",
+      "Chile",
+      "China",
+      "Christmas Island",
+      "Cocos Islands (Keeling Islands)",
+      "Colombia",
+      "Comoros",
+      "Congo (Democratic Republic of)",
+      "Congo (Republic of)",
+      "Cook Islands",
+      "Costa Rica",
+      "Cote D'Ivoire",
+      "Croatia",
+      "Cuba",
+      "Curacao",
+      "Cyprus",
+      "Czech Republic",
+      "Denmark",
+      "Djibouti",
+      "Dominica",
+      "Dominican Republic",
+      "Ecuador",
+      "Egypt",
+      "El Salvador",
+      "Equatorial Guinea",
+      "Eritrea",
+      "Estonia",
+      "Eswatini",
+      "Ethiopia",
+      "Falkland Islands (Islas Malvi...",
+      "Faroe Islands",
+      "Federated States of Micronesia",
+      "Fiji",
+      "Finland",
+      "France",
+      "French Guiana",
+      "French Polynesia",
+      "French Southern Territories",
+      "Gabon",
+      "Georgia",
+      "Germany",
+      "Ghana",
+      "Gibraltar",
+      "Greece",
+      "Greenland",
+      "Grenada",
+      "Guadeloupe",
+      "Guatemala",
+      "Guernsey",
+      "Guinea",
+      "Guinea-Bissau",
+      "Guyana",
+      "Haiti",
+      "Heard Island and McDonald Isl...",
+      "Holy See",
+      "Honduras",
+      "Hong Kong",
+      "Hungary",
+      "Iceland",
+      "India",
+      "Indonesia",
+      "Iran",
+      "Iraq",
+      "Ireland",
+      "Isle of Man",
+      "Israel",
+      "Italy",
+      "Jamaica",
+      "Japan",
+      "Jersey",
+      "Jordan",
+      "Kazakhstan",
+      "Kenya",
+      "Kiribati",
+      "Kosovo",
+      "Kuwait",
+      "Kyrgyzstan",
+      "Laos",
+      "Latvia",
+      "Lebanon",
+      "Lesotho",
+      "Liberia",
+      "Libya",
+      "Liechtenstein",
+      "Lithuania",
+      "Luxembourg",
+      "Macao",
+      "Madagascar",
+      "Malawi",
+      "Malaysia",
+      "Maldives",
+      "Mali",
+      "Malta",
+      "Marshall Islands",
+      "Martinique",
+      "Mauritania",
+      "Mauritius",
+      "Mayotte",
+      "Mexico",
+      "Moldova",
+      "Monaco",
+      "Mongolia",
+      "Montenegro",
+      "Montserrat",
+      "Morocco",
+      "Mozambique",
+      "Myanmar",
+      "Namibia",
+      "Naoero",
+      "Nepal",
+      "Netherlands",
+      "New Caledonia",
+      "New Zealand",
+      "Nicaragua",
+      "Niger",
+      "Nigeria",
+      "Niue",
+      "Norfolk Island",
+      "North Korea",
+      "North Macedonia",
+      "Norway",
+      "Oman",
+      "Pakistan",
+      "Palau, the Pacific Islands of",
+      "Palestine",
+      "Panama",
+      "Papua New Guinea",
+      "Paraguay",
+      "Peru",
+      "Philippines",
+      "Pitcairn Islands",
+      "Poland",
+      "Portugal",
+      "Qatar",
+      "Reunion",
+      "Romania",
+      "Russia",
+      "Rwanda",
+      "Saint Barthelemy",
+      "Saint Helena",
+      "Saint Kitts and Nevis",
+      "Saint Lucia",
+      "Saint Martin",
+      "Saint Pierre and Miquelon",
+      "Saint Vincent and the Grenadines",
+      "Samoa",
+      "San Marino",
+      "Sao Tome and Principe",
+      "Saudi Arabia",
+      "Senegal",
+      "Serbia",
+      "Seychelles",
+      "Sierra Leone",
+      "Singapore",
+      "Sint Maarten",
+      "Slovakia",
+      "Slovenia",
+      "Solomon Islands",
+      "Somalia",
+      "South Africa",
+      "South Georgia and the South S...",
+      "South Korea",
+      "South Sudan",
+      "Spain",
+      "Sri Lanka",
+      "Sudan",
+      "Suriname",
+      "Svalbard and Jan Mayen",
+      "Sweden",
+      "Switzerland",
+      "Syria",
+      "Taiwan",
+      "Tajikistan",
+      "Tanzania",
+      "Thailand",
+      "The Bahamas",
+      "The Gambia",
+      "Timor-Leste",
+      "Togo",
+      "Tokelau",
+      "Tonga",
+      "Trinidad and Tobago",
+      "Tunisia",
+      "Turkiye",
+      "Turkmenistan",
+      "Turks and Caicos Islands",
+      "Tuvalu",
+      "Uganda",
+      "Ukraine",
+      "United Arab Emirates",
+      "United Kingdom",
+      "United States",
+      "Uruguay",
+      "Uzbekistan",
+      "Vanuatu",
+      "Venezuela",
+      "Viet Nam",
+      "Wallis and Futuna Islands",
+      "Western Sahara",
+      "Yemen",
+      "Zambia",
+      "Zimbabwe"
+    ]
+  },
+  {
+    "label": "City",
+    "question": "",
+    "tag": "input",
+    "type": "text",
+    "name": "form_4ab97d3a-269a-44bc-af16-4c5a9d078da3_city",
+    "maxlength": 64,
+    "options": null
+  },
+  {
+    "label": "State",
+    "question": "",
+    "tag": "select",
+    "type": "select-one",
+    "name": "form_4ab97d3a-269a-44bc-af16-4c5a9d078da3_region",
+    "maxlength": null,
+    "options": [
+      "Select State",
+      "Alabama",
+      "Alaska",
+      "American Samoa",
+      "APO/FPO (AA)",
+      "APO/FPO (AE)",
+      "APO/FPO (AP)",
+      "Arizona",
+      "Arkansas",
+      "California",
+      "Colorado",
+      "Connecticut",
+      "Delaware",
+      "District of Columbia",
+      "Federated States of Micronesia",
+      "Florida",
+      "Georgia",
+      "Guam",
+      "Hawaii",
+      "Idaho",
+      "Illinois",
+      "Indiana",
+      "Iowa",
+      "Kansas",
+      "Kentucky",
+      "Louisiana",
+      "Maine",
+      "Marshall Islands",
+      "Maryland",
+      "Massachusetts",
+      "Michigan",
+      "Minnesota",
+      "Mississippi",
+      "Missouri",
+      "Montana",
+      "Nebraska",
+      "Nevada",
+      "New Hampshire",
+      "New Jersey",
+      "New Mexico",
+      "New York",
+      "North Carolina",
+      "North Dakota",
+      "Northern Mariana Islands",
+      "Ohio",
+      "Oklahoma",
+      "Oregon",
+      "Palau",
+      "Pennsylvania",
+      "Puerto Rico",
+      "Rhode Island",
+      "South Carolina",
+      "South Dakota",
+      "Tennessee",
+      "Texas",
+      "Utah",
+      "Vermont",
+      "Virgin Islands, U.S.",
+      "Virginia",
+      "Washington",
+      "West Virginia",
+      "Wisconsin",
+      "Wyoming"
+    ]
+  },
+  {
+    "label": "Postal Code",
+    "question": "",
+    "tag": "input",
+    "type": "text",
+    "name": "form_4ab97d3a-269a-44bc-af16-4c5a9d078da3_postal",
+    "maxlength": 16,
+    "options": null
+  },
+  {
+    "label": "Telephone",
+    "question": "Telephone",
+    "tag": "input",
+    "type": "tel",
+    "name": "form_2ba9365a-e489-4c18-afec-67a1dcde53fc",
+    "maxlength": null,
+    "options": null
+  },
+  {
+    "label": "Month",
+    "question": "Employment Start Date",
+    "tag": "select",
+    "type": "select-one",
+    "name": "form_77e504c8-3161-41d6-b595-9fa558271b92_m",
+    "maxlength": null,
+    "options": [
+      "",
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  {
+    "label": "Year",
+    "question": "Employment Start Date",
+    "tag": "select",
+    "type": "select-one",
+    "name": "form_77e504c8-3161-41d6-b595-9fa558271b92_y",
+    "maxlength": null,
+    "options": [
+      "",
+      "2027",
+      "2026",
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020",
+      "2019",
+      "2018",
+      "2017",
+      "2016",
+      "2015",
+      "2014",
+      "2013",
+      "2012",
+      "2011",
+      "2010",
+      "2009",
+      "2008",
+      "2007",
+      "2006",
+      "2005",
+      "2004",
+      "2003",
+      "2002",
+      "2001",
+      "2000",
+      "1999",
+      "1998",
+      "1997",
+      "1996",
+      "1995",
+      "1994",
+      "1993",
+      "1992",
+      "1991",
+      "1990",
+      "1989",
+      "1988",
+      "1987",
+      "1986",
+      "1985",
+      "1984",
+      "1983",
+      "1982",
+      "1981",
+      "1980",
+      "1979",
+      "1978",
+      "1977",
+      "1976",
+      "1975",
+      "1974",
+      "1973",
+      "1972",
+      "1971",
+      "1970",
+      "1969",
+      "1968",
+      "1967",
+      "1966",
+      "1965",
+      "1964",
+      "1963",
+      "1962",
+      "1961",
+      "1960",
+      "1959",
+      "1958",
+      "1957",
+      "1956",
+      "1955",
+      "1954",
+      "1953",
+      "1952",
+      "1951",
+      "1950"
+    ]
+  },
+  {
+    "label": "Month",
+    "question": "Employment End Date",
+    "tag": "select",
+    "type": "select-one",
+    "name": "form_cac78d04-fcb1-4e23-8c89-713dc1daef1f_m",
+    "maxlength": null,
+    "options": [
+      "",
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ]
+  },
+  {
+    "label": "Year",
+    "question": "Employment End Date",
+    "tag": "select",
+    "type": "select-one",
+    "name": "form_cac78d04-fcb1-4e23-8c89-713dc1daef1f_y",
+    "maxlength": null,
+    "options": [
+      "",
+      "2027",
+      "2026",
+      "2025",
+      "2024",
+      "2023",
+      "2022",
+      "2021",
+      "2020",
+      "2019",
+      "2018",
+      "2017",
+      "2016",
+      "2015",
+      "2014",
+      "2013",
+      "2012",
+      "2011",
+      "2010",
+      "2009",
+      "2008",
+      "2007",
+      "2006",
+      "2005",
+      "2004",
+      "2003",
+      "2002",
+      "2001",
+      "2000",
+      "1999",
+      "1998",
+      "1997",
+      "1996",
+      "1995",
+      "1994",
+      "1993",
+      "1992",
+      "1991",
+      "1990",
+      "1989",
+      "1988",
+      "1987",
+      "1986",
+      "1985",
+      "1984",
+      "1983",
+      "1982",
+      "1981",
+      "1980",
+      "1979",
+      "1978",
+      "1977",
+      "1976",
+      "1975",
+      "1974",
+      "1973",
+      "1972",
+      "1971",
+      "1970",
+      "1969",
+      "1968",
+      "1967",
+      "1966",
+      "1965",
+      "1964",
+      "1963",
+      "1962",
+      "1961",
+      "1960",
+      "1959",
+      "1958",
+      "1957",
+      "1956",
+      "1955",
+      "1954",
+      "1953",
+      "1952",
+      "1951",
+      "1950"
+    ]
+  },
+  {
+    "label": "Sector",
+    "question": "Sector",
+    "tag": "select",
+    "type": "select-one",
+    "name": "form_b36ca0a5-51e6-4d83-b1e7-f7cdbf7e7f84",
+    "maxlength": null,
+    "options": [
+      "",
+      "Not-for-profit",
+      "Private",
+      "Public"
+    ]
+  },
+  {
+    "label": "Full-Time or Part-Time?",
+    "question": "Full-Time or Part-Time?",
+    "tag": "select",
+    "type": "select-one",
+    "name": "form_8285684c-c282-411a-9199-3a055619287f",
+    "maxlength": null,
+    "options": [
+      "",
+      "Full-Time",
+      "Part-Time"
+    ]
+  },
+  {
+    "label": "Status",
+    "question": "Status",
+    "tag": "select",
+    "type": "select-one",
+    "name": "form_4ec30d79-b930-4160-9b9c-ae877b2467db",
+    "maxlength": null,
+    "options": [
+      "",
+      "Paid",
+      "Volunteer"
+    ]
+  },
+  {
+    "label": "Starting Position",
+    "question": "Starting Position",
+    "tag": "input",
+    "type": "text",
+    "name": "form_40724e06-9b34-4b62-b5c1-9ecc78b0f9cd",
+    "maxlength": null,
+    "options": null
+  },
+  {
+    "label": "Ending Position",
+    "question": "Ending Position",
+    "tag": "input",
+    "type": "text",
+    "name": "form_1aaeca6f-c884-490d-8939-4bfe72bb383f",
+    "maxlength": null,
+    "options": null
+  },
+  {
+    "label": "Description",
+    "question": "Description",
+    "tag": "textarea",
+    "type": "textarea",
+    "name": "form_18511b95-5b31-4ca2-b73d-52ef78505a57",
+    "maxlength": null,
+    "options": null
+  },
+  {
+    "label": "Reason for Leaving\n(50 words maximum)",
+    "question": "Reason for Leaving\n(50 words maximum)",
+    "tag": "textarea",
+    "type": "textarea",
+    "name": "form_8cde620f-9d13-40c4-914e-76f8d83b8089",
+    "maxlength": null,
+    "options": null
+  }
+]
+
+17 fields. Full report saved to /Users/revekkagershovich/Projects/Orgs/orgs/phd_apps/inspect_output.json - tell Claude it's ready.
+[typed: 'f uchicago_work']
+6 entries from jobs.csv to add using 'uchicago_work' settings.
+[typed: '']
+[typed: 'y']
+
+[0] mit_predoc Economics Predoctoral Researcher
+[typed: 'y']
+    saved and recorded.
+
+[1] ucla_anderson Economics Research Assistant
+[typed: 'y']
+    saved and recorded.
+
+[2] ucsd_history History Research Assistant
+[typed: 'y']
+    saved and recorded.
+
+[3] ucsd_gps Economics Research Assistant
+[typed: 'y']
+    saved and recorded.
+
+[4] ucsd_econ Economics Research Assistant
+[typed: 'y']
+    saved and recorded.
+
+[5] guardian Associate Editor and Senior Writer
+[typed: 'y']
+    saved and recorded.
+
+Done. Review everything in the browser.
+[typed: 'f uchicago_work']
+11 entries from jobs.csv to add using 'uchicago_work' settings.
+[typed: '']
+Skipping 6 already saved in an earlier run: mit_predoc, ucla_anderson, ucsd_history, ucsd_gps, ucsd_econ, guardian  (use --redo to include them)
+[typed: 'y']
+
+[0] mit_affiliate Research Affiliate
+[typed: '']
+[typed: 'y']
+    saved and recorded.
+
+[1] ucsd_gender Volunteer Research Assistant
+[typed: 'y']
+    saved and recorded.
+
+[2] ovd_info Volunteer, Multiple Positions
+[typed: 'y']
+    saved and recorded.
+
+[3] gdrt Volunteer Database and Integration Team Lead
+[typed: 'y']
+    saved and recorded.
+
+[4] refugee_center Volunteer Assistant Coordinator and Teacher
+Traceback (most recent call last):
+  File "/Users/revekkagershovich/Projects/Orgs/orgs/phd_apps/fill_courses.py", line 198, in click_button
+    btn.first.wait_for(state="visible", timeout=wait_ms)
+  File "/opt/anaconda3/lib/python3.11/site-packages/playwright/sync_api/_generated.py", line 18670, in wait_for
+    self._sync(self._impl_obj.wait_for(timeout=timeout, state=state))
+  File "/opt/anaconda3/lib/python3.11/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+           ^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/playwright/_impl/_locator.py", line 723, in wait_for
+    await self._frame.wait_for_selector(
+  File "/opt/anaconda3/lib/python3.11/site-packages/playwright/_impl/_frame.py", line 369, in wait_for_selector
+    await self._channel.send(
+  File "/opt/anaconda3/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 69, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.11/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TimeoutError: Locator.wait_for: Timeout 15000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name=re.compile(r"^\s*Add Employer\s*$", re.IGNORECASE)).or_(get_by_role("link", name=re.compile(r"^\s*Add Employer\s*$", re.IGNORECASE))).first to be visible
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/revekkagershovich/Projects/Orgs/orgs/phd_apps/fill_courses.py", line 431, in cmd_session
+    fill_page(ctx, fill_args)
+  File "/Users/revekkagershovich/Projects/Orgs/orgs/phd_apps/fill_courses.py", line 323, in fill_page
+    click_button(page, cfg["add_button"])
+  File "/Users/revekkagershovich/Projects/Orgs/orgs/phd_apps/fill_courses.py", line 201, in click_button
+    scope.page.locator(DIALOG).count() else ""
+    ^^^^^^^^^^
+AttributeError: 'Page' object has no attribute 'page'
+Stopped because of an unexpected error (saved in last_run.log). The browser is still open - tell Claude to check the log.
+[typed: 'f uchicago_work']
+11 entries from jobs.csv to add using 'uchicago_work' settings.
+[typed: '']
+Skipping 10 already saved in an earlier run: mit_affiliate, mit_predoc, ucla_anderson, ucsd_history, ucsd_gender, ucsd_gps, ucsd_econ, guardian, ovd_info, gdrt  (use --redo to include them)
+[typed: 'y']
+
+[0] refugee_center Volunteer Assistant Coordinator and Teacher
+[typed: 'y']
+    saved and recorded.
+
+Done. Review everything in the browser.
+[typed: 'f uchicago_work --codes ucsd_gps --redo']
+1 entries from jobs.csv to add using 'uchicago_work' settings.
+[typed: '']
+[typed: 'y']
+
+[0] ucsd_gps Economics Research Assistant
+[typed: 'y']
+    saved and recorded.
+
+Done. Review everything in the browser.
+[typed: 'q']
